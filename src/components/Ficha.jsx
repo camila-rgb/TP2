@@ -3,6 +3,8 @@ import { act, tg, useApp } from '../context/AppContext'
 import { COM, PELICULAS, CAP, RAIN } from '../data/peliculas'
 import { descuento, fd, fdCorta, lugares, maxEntradas, money, past, promedio, total } from '../utils'
 import Poster from './Poster'
+import Noche from './Noche'
+import Wiki from './Wiki'
 
 export default function Ficha() {
   const { user, openId, closeAll, requireUser, editUser, toast, startPay } = useApp()
@@ -50,14 +52,15 @@ export default function Ficha() {
 
   return (
     <div className="modal" onClick={(e) => { if (e.target === e.currentTarget) closeAll() }}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={f.t}>
+      <div className={`sheet${f.bd ? ' bd' : ''}`} style={f.bd ? { '--bd': `url("${f.bd}")` } : undefined} role="dialog" aria-modal="true" aria-label={f.t}>
         <div><Poster f={f} /></div>
         <div>
           <button className="btn" onClick={closeAll} style={{ float: 'right' }} aria-label="Cerrar">✕</button>
           <h2 style={{ margin: 0 }}>{f.t}</h2>
-          <div className="meta">{f.y} · {f.d} · {f.g}</div>
+          <div className="meta">{f.y} · {f.d} · {f.g}{f.rt ? ` · ${f.rt} min` : ''}</div>
           <p>{f.s}</p>
           <div className="day">{fd(i)} · 19:00 h</div>
+          <Noche f={f} />
           <p style={{ margin: '6px 0' }}>
             <b style={{ fontSize: '1.3rem' }}>★ {promedio(i, user)}</b> <span className="meta">promedio de la comunidad</span>
           </p>
@@ -69,7 +72,14 @@ export default function Ficha() {
           <div className="row" style={{ marginTop: 4 }}>
             <button className="chip" onClick={favorita} aria-pressed={!!fv}>{fv ? '♥ En favoritas' : '♡ Guardar'}</button>
             <button className="chip" onClick={descartar} aria-pressed={!!no}>{no ? 'Volver a mostrar' : 'No me interesa'}</button>
+            {f.tv && (
+              <a className="chip" href={`https://www.youtube.com/watch?v=${f.tv}`} target="_blank" rel="noopener noreferrer">
+                Ver tráiler en YouTube
+              </a>
+            )}
           </div>
+
+          <Wiki f={f} />
 
           <h3 style={{ fontSize: '1.2rem', margin: '16px 0 6px' }}>Comentarios de la comunidad</h3>
           {comentarios.length

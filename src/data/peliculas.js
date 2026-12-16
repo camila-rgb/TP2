@@ -1,6 +1,7 @@
 // Datos estáticos de la cartelera. En la etapa con Firestore esto pasa a ser la colección "movies".
 // Campos: i=índice/día, t=título, y=año, d=director, g=género, h=tono (hue) del póster,
-// s=sinopsis, r=promedio de la comunidad, v=cantidad de votos, taken=lugares ya ocupados.
+// s=sinopsis, r=promedio de la comunidad, v=cantidad de votos, taken=lugares ya ocupados,
+// rt=duración en minutos (con TMDB también llegan pg=póster grande, bd=fondo y tv=tráiler de YouTube).
 
 export const CAP = 50 // cupo por función
 export const BASE = [2026, 9, 12] // primer día de la cartelera (año, mes 0-11, día)
@@ -8,23 +9,23 @@ export const BASE = [2026, 9, 12] // primer día de la cartelera (año, mes 0-11
 export const GENEROS = ['Ciencia ficción', 'Drama', 'Suspenso', 'Comedia', 'Romance', 'Aventura', 'Crimen', 'Animación', 'Thriller']
 
 const RAW = [
-  ['Casablanca', 1942, 'Michael Curtiz', 'Romance', 210, 'Un bar en Marruecos, un amor imposible y una decisión que cuesta todo.', 4.8, 312],
-  ['Metrópolis', 1927, 'Fritz Lang', 'Ciencia ficción', 35, 'Una ciudad del futuro dividida entre quienes mandan y quienes la sostienen.', 4.5, 148],
-  ['Psicosis', 1960, 'Alfred Hitchcock', 'Suspenso', 0, 'Una huida, un motel al costado de la ruta y un secreto familiar.', 4.7, 270],
-  ['Los siete samuráis', 1954, 'Akira Kurosawa', 'Aventura', 30, 'Una aldea contrata a siete guerreros para defenderse de los bandidos.', 4.9, 201],
-  ['2001: Odisea del espacio', 1968, 'Stanley Kubrick', 'Ciencia ficción', 250, 'Un viaje a Júpiter y una computadora que empieza a dudar.', 4.4, 260],
-  ['El padrino', 1972, 'Francis Ford Coppola', 'Drama', 15, 'El heredero reticente de una familia mafiosa asume el poder.', 4.9, 355],
-  ['Taxi Driver', 1976, 'Martin Scorsese', 'Drama', 45, 'Un taxista insomne recorre una Nueva York cada vez más oscura.', 4.5, 190],
-  ['Blade Runner', 1982, 'Ridley Scott', 'Ciencia ficción', 190, 'Un cazador de androides persigue réplicas que quieren más tiempo de vida.', 4.6, 244],
-  ['Volver al futuro', 1985, 'Robert Zemeckis', 'Comedia', 25, 'Un adolescente viaja a 1955 y arriesga el noviazgo de sus propios padres.', 4.8, 330],
-  ['Pulp Fiction', 1994, 'Quentin Tarantino', 'Crimen', 50, 'Historias cruzadas de gánsters, un boxeador y una maleta misteriosa.', 4.7, 298],
-  ['Cinema Paradiso', 1988, 'Giuseppe Tornatore', 'Drama', 20, 'Un director recuerda al proyeccionista que le enseñó a amar el cine.', 4.8, 176],
-  ['Nueve reinas', 2000, 'Fabián Bielinsky', 'Thriller', 160, 'Dos estafadores se asocian por un día en Buenos Aires. Nada es lo que parece.', 4.6, 221],
-  ['El viaje de Chihiro', 2001, 'Hayao Miyazaki', 'Animación', 340, 'Una niña queda atrapada en un mundo de espíritus y casas de baños.', 4.8, 239],
-  ['El secreto de sus ojos', 2009, 'Juan José Campanella', 'Thriller', 5, 'Un exsecretario judicial revisa un crimen que nunca pudo cerrar.', 4.7, 205],
+  ['Casablanca', 1942, 'Michael Curtiz', 'Romance', 210, 'Un bar en Marruecos, un amor imposible y una decisión que cuesta todo.', 4.8, 312, 102],
+  ['Metrópolis', 1927, 'Fritz Lang', 'Ciencia ficción', 35, 'Una ciudad del futuro dividida entre quienes mandan y quienes la sostienen.', 4.5, 148, 153],
+  ['Psicosis', 1960, 'Alfred Hitchcock', 'Suspenso', 0, 'Una huida, un motel al costado de la ruta y un secreto familiar.', 4.7, 270, 109],
+  ['Los siete samuráis', 1954, 'Akira Kurosawa', 'Aventura', 30, 'Una aldea contrata a siete guerreros para defenderse de los bandidos.', 4.9, 201, 207],
+  ['2001: Odisea del espacio', 1968, 'Stanley Kubrick', 'Ciencia ficción', 250, 'Un viaje a Júpiter y una computadora que empieza a dudar.', 4.4, 260, 149],
+  ['El padrino', 1972, 'Francis Ford Coppola', 'Drama', 15, 'El heredero reticente de una familia mafiosa asume el poder.', 4.9, 355, 175],
+  ['Taxi Driver', 1976, 'Martin Scorsese', 'Drama', 45, 'Un taxista insomne recorre una Nueva York cada vez más oscura.', 4.5, 190, 114],
+  ['Blade Runner', 1982, 'Ridley Scott', 'Ciencia ficción', 190, 'Un cazador de androides persigue réplicas que quieren más tiempo de vida.', 4.6, 244, 117],
+  ['Volver al futuro', 1985, 'Robert Zemeckis', 'Comedia', 25, 'Un adolescente viaja a 1955 y arriesga el noviazgo de sus propios padres.', 4.8, 330, 116],
+  ['Pulp Fiction', 1994, 'Quentin Tarantino', 'Crimen', 50, 'Historias cruzadas de gánsters, un boxeador y una maleta misteriosa.', 4.7, 298, 154],
+  ['Cinema Paradiso', 1988, 'Giuseppe Tornatore', 'Drama', 20, 'Un director recuerda al proyeccionista que le enseñó a amar el cine.', 4.8, 176, 124],
+  ['Nueve reinas', 2000, 'Fabián Bielinsky', 'Thriller', 160, 'Dos estafadores se asocian por un día en Buenos Aires. Nada es lo que parece.', 4.6, 221, 114],
+  ['El viaje de Chihiro', 2001, 'Hayao Miyazaki', 'Animación', 340, 'Una niña queda atrapada en un mundo de espíritus y casas de baños.', 4.8, 239, 125],
+  ['El secreto de sus ojos', 2009, 'Juan José Campanella', 'Thriller', 5, 'Un exsecretario judicial revisa un crimen que nunca pudo cerrar.', 4.7, 205, 129],
 ]
 
-export const CATALOGO = RAW.map((a, k) => ({ k, t: a[0], y: a[1], d: a[2], g: a[3], h: a[4], s: a[5], r: a[6], v: a[7] }))
+export const CATALOGO = RAW.map((a, k) => ({ k, t: a[0], y: a[1], d: a[2], g: a[3], h: a[4], s: a[5], r: a[6], v: a[7], rt: a[8] }))
 
 // PELICULAS, BASE y GENEROS_CARTEL son listas "vivas": aplicarCartelera las reemplaza en el lugar,
 // así toda la app usa la cartelera del mes sin cambiar sus imports.

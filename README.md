@@ -16,7 +16,7 @@ Trabajo Práctico 2 — Desarrollo Frontend II (UADE, FADI · DETEX · 2026).
 | Interfaz | React 18 + Vite 5 |
 | Datos y autenticación | Firebase: Authentication (acceso anónimo) y Cloud Firestore |
 | Despliegue | Vercel (conectado a GitHub) |
-| APIs externas | TMDB (cartelera mensual, opcional) y Open-Meteo (pronóstico del clima, sin clave) |
+| APIs externas | TMDB (cartelera mensual, duración, tráiler y fondos; opcional) Open-Meteo (pronóstico por hora y atardecer, sin clave) y Wikipedia (reseña de la película y del director, sin clave) |
 
 ## Funcionalidades
 
@@ -25,11 +25,14 @@ Trabajo Práctico 2 — Desarrollo Frontend II (UADE, FADI · DETEX · 2026).
 - **Reserva y pago en modo prueba**, con validación de tarjeta, estado de carga («Procesando pago…») y mensajes de error o éxito. No se cobra dinero real.
 - **Entrada digital** con código QR por cada reserva confirmada.
 - **Cancelación de reservas** (hasta 24 h antes) y reprogramación si la función se suspende por lluvia.
+- **Reseña en Wikipedia**: en la ficha, una sección desplegable trae el resumen de la película y del director (con su retrato) desde Wikipedia en español. Se consulta solo al abrirla, se valida que el artículo sea de cine y no uno homónimo, y se guarda 7 días. El texto se muestra con su licencia CC BY-SA 4.0 y un enlace al artículo.
+- **Estilo afiche pop**: interfaz de papel crema con bloques de color plano (bermellón, mostaza y verde azulado), contornos de tinta, sombras duras y títulos condensados en Archivo. El cielo de la portada queda como una pantalla enmarcada.
+- **La noche de la función**: la portada y la ficha muestran a qué hora termina la película (duración de TMDB), cuándo atardece, el pronóstico hora por hora entre las 19 y las 22 h, si conviene llevar abrigo o piloto y el riesgo de lluvia. El cielo de la portada cambia según ese pronóstico (atardecer, noche estrellada, nublado o lluvia).
 - **Votación comunitaria** de la próxima función (un voto por socio).
 - **Membresía** con niveles según funciones vistas y planes con descuento.
 - **Perfil** con géneros preferidos, favoritas, recomendaciones propias y actividad reciente.
 - **Contacto**, con validaciones y envío del mensaje a Firestore.
-- **Diseño responsive** (computadora y celular) con tema claro y oscuro automático.
+- **Diseño responsive** (computadora y celular) con estilo de afiche pop (colores planos y contornos de tinta).
 
 ## Datos que se guardan en Firebase
 
@@ -153,11 +156,13 @@ Con GitHub conectado, cada `git push` a `main` genera un nuevo despliegue autom�
     ├── firebase.js        # Inicialización de Firebase y acceso anónimo
     ├── context/AppContext.jsx  # Estado global, sesión y sincronización con Firestore
     ├── cartelera.js       # Renovación mensual de la cartelera (TMDB)
-    ├── clima.js           # Pronóstico de Open-Meteo
+    ├── clima.js           # Pronóstico de Open-Meteo (por hora, atardecer, pedido compartido)
+    ├── noche.js           # Resumen de la noche: fin, atardecer, cielo, abrigo y lluvia
+    ├── wiki.js            # Reseñas de Wikipedia (película y director)
     ├── data/              # Catálogo, planes y perfil inicial
     ├── components/        # Ficha, pago, entrada, tarjetas, avisos
     ├── views/             # Pantallas: inicio, cartelera, votación, perfil, etc.
-    └── styles/estilos.css # Estilos (tema claro y oscuro, responsive)
+    └── styles/estilos.css # Estilos (afiche pop, responsive)
 ```
 
 ## Seguridad
@@ -168,4 +173,4 @@ Con GitHub conectado, cada `git push` a `main` genera un nuevo despliegue autom�
 
 ## Créditos
 
-Desarrollado con apoyo de herramientas de inteligencia artificial. Las películas y los datos de la cartelera provienen de un catálogo propio y de [TMDB](https://www.themoviedb.org/). Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.
+Desarrollado con apoyo de herramientas de inteligencia artificial. Las películas y los datos de la cartelera provienen de un catálogo propio y de [TMDB](https://www.themoviedb.org/). Las reseñas de la ficha provienen de [Wikipedia](https://es.wikipedia.org/) y se publican bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.

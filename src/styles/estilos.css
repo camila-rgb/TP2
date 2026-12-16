@@ -1,42 +1,21 @@
 :root {
-    --bg: #F3EFE6;
-    --fg: #0E0F14;
-    --mut: #5A5A60;
-    --card: #FBF8F1;
-    --line: #CFC8B8;
-    --btn: #FFB020;
-    --btnfg: #0E0F14;
-    --acc: #955700;
-    --ok: #1B6B3C;
-    --err: #B3261E;
-    color-scheme: light dark;
+    --bg: #F3E9D2;
+    --fg: #1B1714;
+    --mut: #5C5247;
+    --card: #FFFBF0;
+    --line: #1B1714;
+    --btn: #C8321C;
+    --btnfg: #FFF8EC;
+    --acc: #B52A15;
+    --sun: #F2B531;
+    --teal: #1D6B73;
+    --ok: #1B6B3A;
+    --err: #A31F12;
+    --display: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: light;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px)
-}
-
-@media (prefers-color-scheme:dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #0E0F14;
-        --fg: #F3EFE6;
-        --mut: #A6A6AE;
-        --card: #181A22;
-        --line: #2C2F3B;
-        --acc: #FFB020;
-        --ok: #6FD29A;
-        --err: #FF8A80
-    }
-}
-
-:root[data-theme="dark"] {
-    --bg: #0E0F14;
-    --fg: #F3EFE6;
-    --mut: #A6A6AE;
-    --card: #181A22;
-    --line: #2C2F3B;
-    --acc: #FFB020;
-    --ok: #6FD29A;
-    --err: #FF8A80
 }
 
 * {
@@ -57,7 +36,7 @@ body {
 h1,
 h2,
 h3 {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--display);
     font-weight: 400;
     margin: 0;
     line-height: 1.08
@@ -104,7 +83,7 @@ header {
 }
 
 .logo b {
-    font: 400 1.3rem/1 'DM Serif Display', Georgia, serif;
+    font: 800 1.3rem/1 var(--display);
     display: block
 }
 
@@ -243,7 +222,7 @@ button:disabled {
 }
 
 .po b {
-    font: 400 1.4rem/1 'DM Serif Display', Georgia, serif
+    font: 800 1.4rem/1 var(--display)
 }
 
 .po small {
@@ -507,7 +486,7 @@ textarea {
     color: var(--btnfg);
     display: grid;
     place-items: center;
-    font: 400 1.9rem 'DM Serif Display', Georgia, serif
+    font: 800 1.9rem var(--display)
 }
 
 .prof h1 {
@@ -530,7 +509,7 @@ textarea {
 }
 
 .stats b {
-    font: 400 2rem 'DM Serif Display', Georgia, serif;
+    font: 800 2rem var(--display);
     display: block;
     color: var(--acc)
 }
@@ -675,7 +654,7 @@ main>h2:after {
     border-radius: 22px;
     color: #F3EFE6;
     border: 1px solid var(--line);
-    background: radial-gradient(1.5px 1.5px at 8% 18%, #fff, transparent), radial-gradient(1px 1px at 22% 62%, #fff9, transparent), radial-gradient(1.5px 1.5px at 38% 12%, #fff, transparent), radial-gradient(1px 1px at 52% 78%, #fff8, transparent), radial-gradient(1.5px 1.5px at 66% 24%, #fff, transparent), radial-gradient(1px 1px at 78% 70%, #fff9, transparent), radial-gradient(1.5px 1.5px at 90% 14%, #fff, transparent), #10121C
+    background: #10121C
 }
 
 .hero.sky:after {
@@ -811,4 +790,653 @@ footer .chip {
     .hero.sky:after {
         right: -20%
     }
+}
+
+/* ---------- Cielo de la portada: refleja la noche real de la función ---------- */
+.hero.sky.sky-noche { background: linear-gradient(180deg, #0B0D17 0%, #10121C 55%, #14172B 100%) }
+.hero.sky.sky-atardecer { background: linear-gradient(180deg, #0D1022 0%, #181C40 48%, #2A2450 100%) }
+.hero.sky.sky-nublado { background: linear-gradient(180deg, #171C27 0%, #262E3C 100%) }
+.hero.sky.sky-lluvia { background: linear-gradient(180deg, #0C1018 0%, #19222F 100%) }
+
+/* Con atardecer, el resplandor pasa a ser un horizonte; cuanto más tarde se pone el sol, más intenso */
+.hero.sky.sky-atardecer:after {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 62%;
+    transform: none;
+    background: radial-gradient(70% 100% at 68% 118%, #F2A33A 0%, #C4572B99 34%, #7A3F5C55 55%, transparent 76%);
+    opacity: calc(.5 + var(--ocaso, 0) * .5)
+}
+
+.hero.sky.sky-nublado:after { background: radial-gradient(circle, #9FB0C855, transparent 65%) }
+.hero.sky.sky-lluvia:after { background: radial-gradient(circle, #6F93D044, transparent 65%) }
+
+.hero.sky>.estrellas,
+.hero.sky>.lluvia {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none
+}
+
+/* Con más luz en el cielo se ven menos estrellas */
+.hero.sky.sky-atardecer>.estrellas { opacity: calc(.25 + (1 - var(--ocaso, 0)) * .6) }
+
+.estrellas .tit { animation: titilar 4s ease-in-out infinite }
+
+@keyframes titilar {
+    0%,
+    100% { opacity: .2 }
+    50% { opacity: 1 }
+}
+
+.lluvia line {
+    stroke: #BFD3F2;
+    stroke-opacity: .55;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: caer 1.4s linear infinite
+}
+
+@keyframes caer {
+    from { transform: translate(0, 0) rotate(12deg) }
+    to { transform: translate(-230px, 1100px) rotate(12deg) }
+}
+
+.hero.sky>.nubes {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -20%;
+    right: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(32% 30% at 16% 30%, #C9D6EA33, transparent 72%),
+        radial-gradient(28% 24% at 48% 66%, #C9D6EA29, transparent 72%),
+        radial-gradient(34% 26% at 82% 24%, #C9D6EA30, transparent 72%);
+    animation: nubes 80s ease-in-out infinite alternate
+}
+
+@keyframes nubes { to { transform: translateX(-12%) } }
+
+/* Datos de la noche en la portada */
+.noche-datos {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 20px 0 6px;
+    padding: 0
+}
+
+.noche-datos div {
+    padding: 0 22px;
+    border-left: 1px solid #F3EFE655
+}
+
+.noche-datos div:first-child {
+    padding-left: 0;
+    border-left: 0
+}
+
+.noche-datos dt {
+    font-size: .82rem;
+    color: #B9B6AD
+}
+
+.noche-datos dd {
+    margin: 0;
+    font: 800 1.9rem/1.1 var(--display);
+    color: #F3EFE6
+}
+
+.hero .noche-txt {
+    font-size: .98rem;
+    margin: 10px 0 0
+}
+
+/* Panel "Esa noche" de la ficha */
+.noche b { display: block; margin-bottom: 10px }
+
+.noche.alto { border-color: var(--err) }
+
+.noche-linea {
+    position: relative;
+    padding-top: 22px
+}
+
+.noche-linea .sol {
+    position: absolute;
+    top: 0;
+    left: clamp(14%, var(--pos), 86%);
+    transform: translateX(-50%);
+    font-size: .78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--acc)
+}
+
+.noche-linea .barra {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line)
+}
+
+.noche-linea .barra i {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--fg)
+}
+
+.noche-linea .extremos {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: .8rem;
+    color: var(--mut)
+}
+
+.noche-horas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+    gap: 8px;
+    margin: 12px 0 8px
+}
+
+.noche-horas div {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-align: center
+}
+
+.noche-horas span,
+.noche-horas small {
+    font-size: .76rem;
+    color: var(--mut)
+}
+
+.noche-horas b {
+    margin: 0;
+    font: 800 1.45rem/1.15 var(--display)
+}
+
+.noche .meta { margin: 4px 0 0 }
+
+.noche .meta.alerta {
+    color: var(--err);
+    font-weight: 600
+}
+
+a.chip {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none
+}
+
+/* Ficha con el fondo (backdrop) de la película, que se desvanece hacia el color de la página */
+.sheet.bd {
+    background:
+        linear-gradient(180deg, color-mix(in srgb, var(--bg) 74%, transparent) 0, var(--bg) 280px),
+        var(--bd) top / 100% 280px no-repeat,
+        var(--bg);
+    background-attachment: local, local, scroll
+}
+
+/* Al abrir una ficha o un modal: entrada breve que muestra qué cambió */
+.modal { animation: velo .18s ease-out }
+.sheet { animation: abrir .22s ease-out }
+
+@keyframes velo { from { opacity: 0 } }
+
+@keyframes abrir {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.985)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .modal,
+    .sheet,
+    .estrellas .tit,
+    .lluvia line,
+    .hero.sky>.nubes { animation: none }
+}
+
+@media(max-width:680px) {
+    .noche-datos div { padding: 0 14px }
+    .noche-datos dd { font-size: 1.6rem }
+}
+
+
+/* ---------- Estilo afiche pop: papel, tinta y bloques de color plano ---------- */
+html { background: var(--bg) }
+
+/* Un círculo plano de mostaza asoma detrás de la portada, como en un afiche recortado */
+body { background: radial-gradient(circle 230px at calc(100% + 60px) 300px, var(--sun) 0 99%, transparent 100%) no-repeat, var(--bg) }
+
+/* Títulos: condensados, pesados y en mayúsculas, como en un cartel de cine */
+h1,
+h2,
+h3 {
+    font-weight: 800;
+    font-stretch: 68%;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    line-height: .98
+}
+
+h1 { font-size: clamp(2.8rem, 8.4vw, 5.6rem) }
+
+h2 { font-size: 2.6rem }
+
+.logo b,
+.po b,
+.av,
+.stats b,
+.noche-datos dd,
+.noche-horas b,
+.day,
+.wiki summary { font-stretch: 68% }
+
+.logo b {
+    font-size: 1.6rem;
+    text-transform: uppercase
+}
+
+.logo small {
+    text-transform: none;
+    letter-spacing: .04em;
+    font-size: .74rem
+}
+
+/* La frase destacada del titular es una tira de papel mostaza pegada sobre el cartel */
+h1 em {
+    font-style: normal;
+    background: var(--sun);
+    color: var(--fg);
+    padding: 0 .14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone
+}
+
+/* Encabezado: filete grueso y una banda de bloques de color */
+header { border-bottom: 0 }
+
+header:after {
+    height: 12px;
+    filter: none;
+    background: linear-gradient(90deg, var(--btn) 0 22%, var(--sun) 22% 40%, var(--teal) 40% 70%, var(--fg) 70% 100%)
+}
+
+nav button {
+    border-radius: 0;
+    font-weight: 700
+}
+
+nav button:hover { box-shadow: inset 0 -4px 0 var(--sun) }
+
+nav button[aria-current=page] {
+    background: var(--fg);
+    color: var(--bg);
+    box-shadow: none
+}
+
+/* Botones: rectángulos con contorno de tinta y sombra dura que se hunde al apretar */
+.btn,
+.chip {
+    border-radius: 0;
+    border: 2px solid var(--fg);
+    background: var(--card);
+    color: var(--fg);
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--fg);
+    transition: transform .1s, box-shadow .1s
+}
+
+.btn:hover,
+.chip:hover { background: var(--sun) }
+
+.btn:active,
+.chip:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--fg)
+}
+
+.btn.p {
+    background: var(--btn);
+    color: var(--btnfg);
+    border-color: var(--fg);
+    box-shadow: 4px 4px 0 var(--fg)
+}
+
+.btn.p:hover {
+    background: #DC4129;
+    color: var(--btnfg)
+}
+
+.btn.p:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--fg)
+}
+
+.chip[aria-pressed=true] {
+    background: var(--sun);
+    color: var(--fg)
+}
+
+a.chip { color: var(--fg) }
+
+main>h2:after {
+    height: 14px;
+    background: repeating-linear-gradient(135deg, var(--fg) 0 7px, transparent 7px 14px)
+}
+
+/* Portada: el cielo queda como una pantalla enmarcada en tinta, con sombra de color */
+.hero.sky {
+    border: 3px solid var(--fg);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--btn)
+}
+
+.hero.sky .day { color: var(--sun) }
+
+.hero.sky .btn:not(.p) {
+    background: transparent;
+    box-shadow: none
+}
+
+.hero.sky .btn:not(.p):hover {
+    background: #F3EFE61f;
+    color: #F3EFE6
+}
+
+.hero.sky .btn.p {
+    background: var(--sun);
+    color: var(--fg);
+    border-color: var(--sun);
+    box-shadow: 4px 4px 0 var(--btn)
+}
+
+.hero.sky .btn.p:active { box-shadow: none }
+
+.hp {
+    border-radius: 0;
+    box-shadow: 9px 9px 0 var(--sun)
+}
+
+.day {
+    font: 800 1.05rem/1.2 var(--display);
+    font-stretch: 68%;
+    letter-spacing: .06em;
+    text-transform: uppercase
+}
+
+.mini .day {
+    background: var(--fg);
+    color: var(--sun);
+    border-radius: 0;
+    font-size: .95rem
+}
+
+/* Tarjetas y cajas: contorno de tinta y sombra dura */
+.card,
+.box,
+.res,
+.stats div,
+.empty {
+    border: 2px solid var(--fg);
+    border-radius: 0
+}
+
+.card,
+.box { box-shadow: 5px 5px 0 var(--fg) }
+
+.card {
+    transition: transform .12s, box-shadow .12s
+}
+
+.card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--btn)
+}
+
+.po {
+    border: 2px solid var(--fg);
+    border-radius: 0;
+    background: linear-gradient(160deg, hsl(var(--h) 62% 38%), hsl(var(--h) 62% 20%))
+}
+
+.strip {
+    border: 3px solid var(--fg);
+    border-radius: 0
+}
+
+.res { border-left: 10px solid var(--btn) }
+
+.tag {
+    border: 2px solid var(--acc);
+    border-radius: 0
+}
+
+.stars button { color: #8A7C66 }
+
+.stars button.on { color: var(--btn) }
+
+.bar2 {
+    height: 14px;
+    border-radius: 0;
+    background: #DCCDAE;
+    border: 2px solid var(--fg)
+}
+
+.bar2 i { background: var(--btn) }
+
+.cta {
+    background: var(--sun);
+    color: var(--fg);
+    border: 3px solid var(--fg);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--fg)
+}
+
+.cta .btn {
+    background: var(--card);
+    color: var(--fg)
+}
+
+.cta .btn.p {
+    background: var(--fg);
+    color: var(--sun)
+}
+
+.carnet {
+    border: 3px solid var(--fg);
+    border-left: 12px solid var(--btn);
+    border-radius: 0;
+    box-shadow: 6px 6px 0 var(--sun)
+}
+
+.carnet b { color: var(--sun) }
+
+.av {
+    border: 3px solid var(--fg);
+    background: var(--sun);
+    color: var(--fg)
+}
+
+.q button {
+    border: 2px solid var(--fg);
+    background: var(--card);
+    box-shadow: 2px 2px 0 var(--fg)
+}
+
+#toast {
+    background: var(--fg);
+    color: var(--bg);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--btn)
+}
+
+.sheet {
+    border: 3px solid var(--fg);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--btn)
+}
+
+footer {
+    background: var(--fg);
+    color: #D8CDB6;
+    border: 0
+}
+
+footer .chip {
+    background: transparent;
+    border-color: #F3E9D2;
+    color: #F3E9D2;
+    box-shadow: none
+}
+
+footer .chip:hover {
+    background: var(--sun);
+    color: var(--fg)
+}
+
+/* Campos de texto: rectángulos con contorno grueso */
+input,
+select,
+textarea {
+    border: 2px solid var(--fg);
+    border-radius: 0;
+    background: #FFFDF7
+}
+
+input:focus,
+select:focus,
+textarea:focus { border-color: var(--btn) }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible { outline-color: var(--btn) }
+
+/* Panel "Esa noche" */
+.noche>b {
+    font: 800 1.25rem/1 var(--display);
+    font-stretch: 68%;
+    text-transform: uppercase;
+    letter-spacing: .03em
+}
+
+.noche.alto {
+    border-color: var(--err);
+    box-shadow: 5px 5px 0 var(--err)
+}
+
+.noche-linea .barra {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 2px var(--fg)
+}
+
+.noche-linea .barra i {
+    width: 3px;
+    margin-left: -1.5px;
+    border-radius: 0
+}
+
+.noche-horas div {
+    border: 2px solid var(--fg);
+    border-radius: 0;
+    background: var(--bg)
+}
+
+.noche-horas span,
+.noche-horas small { color: var(--mut) }
+
+/* Reseña de Wikipedia dentro de la ficha */
+.wiki {
+    margin-top: 14px;
+    padding-top: 4px;
+    border-top: 3px solid var(--fg)
+}
+
+.wiki summary {
+    cursor: pointer;
+    min-height: 42px;
+    padding: 10px 0;
+    font: 800 1.2rem/1.1 var(--display);
+    font-stretch: 68%;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--acc)
+}
+
+.wiki summary:focus-visible {
+    outline: 3px solid var(--btn);
+    outline-offset: 2px
+}
+
+.wiki article { margin: 6px 0 14px }
+
+.wiki h3 {
+    font-size: 1.2rem;
+    margin: 6px 0 4px
+}
+
+.wiki p {
+    margin: 0 0 8px;
+    font-size: .92rem
+}
+
+.wiki p.meta { color: var(--mut) }
+
+.wiki a {
+    color: var(--acc);
+    font-size: .88rem;
+    font-weight: 600
+}
+
+.wiki .wiki-fuente {
+    margin: 6px 0 0;
+    font-size: .78rem
+}
+
+.wiki .wiki-fuente a { font-size: inherit }
+
+.wiki-dir.con-foto {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 14px
+}
+
+.wiki-dir img {
+    width: 72px;
+    height: 72px;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid var(--fg);
+    box-shadow: 3px 3px 0 var(--sun)
+}
+
+@media(max-width:680px) {
+    h2 { font-size: 2.1rem }
+    .hero.sky { box-shadow: 6px 6px 0 var(--btn) }
+    .sheet { box-shadow: 6px 6px 0 var(--btn) }
+    .cta { box-shadow: 5px 5px 0 var(--fg) }
 }

@@ -16,7 +16,10 @@ export default function Card({ f, mini }) {
       <div className="meta">{f.y} · {f.g}</div>
       {mini && <p className="meta" style={{ margin: 0 }}>{f.s}</p>}
       {mini && clima && !past(f.i) && (
-        <div className="meta">{icono(clima.c)} {clima.min}° / {clima.max}° · lluvia {clima.p}%{clima.p >= 60 ? ' ⚠️' : ''}</div>
+        <div className="meta">
+          {icono(clima.c)} {clima.horas[0] ? `${clima.horas[0].t}° a las 19 h` : `${clima.min}° / ${clima.max}°`}
+          {clima.p == null ? '' : `, lluvia ${clima.p}%${clima.p >= 60 ? ' ⚠️' : ''}`}
+        </div>
       )}
       {no && <span className="tag">Descartada por vos</span>}
       {past(f.i) && <span className="tag">Función finalizada</span>}
